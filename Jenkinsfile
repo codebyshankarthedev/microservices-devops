@@ -57,7 +57,13 @@ pipeline {
             steps {
                 sh '''
                     set -euo pipefail
-                    test -f .env || cp .env.example .env
+                    if [ ! -f .env ]; then
+                        if [ -f /workspace/microservices-devops/.env ]; then
+                            cp /workspace/microservices-devops/.env .env
+                        else
+                            cp .env.example .env
+                        fi
+                    fi
                     NGINX_PORT=${LOCAL_NGINX_PORT} IMAGE_TAG=${RELEASE_TAG} docker compose -f docker-compose.yml config --quiet
                     docker build -f nginx/Dockerfile -t microservices/nginx-validate:${RELEASE_TAG} nginx
                     if command -v terraform >/dev/null 2>&1; then
