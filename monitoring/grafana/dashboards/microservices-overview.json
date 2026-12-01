@@ -97,7 +97,7 @@
       "id": 5,
       "targets": [
         {
-          "expr": "(1 - (node_filesystem_avail_bytes{mountpoint=\"/\"} / node_filesystem_size_bytes{mountpoint=\"/\"})) * 100",
+          "expr": "(1 - (max(node_filesystem_avail_bytes{mountpoint=~\"/|/etc/hosts\",fstype!~\"tmpfs|overlay\"}) / max(node_filesystem_size_bytes{mountpoint=~\"/|/etc/hosts\",fstype!~\"tmpfs|overlay\"}))) * 100",
           "legendFormat": "Root Disk Used %",
           "refId": "A"
         }
