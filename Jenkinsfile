@@ -45,9 +45,10 @@ pipeline {
             steps {
                 script {
                     checkout scm
-                    env.GIT_SHORT_SHA = sh(script: 'git rev-parse --short HEAD', returnStdout: true).trim()
-                    env.RELEASE_TAG   = params.IMAGE_TAG?.trim() ? params.IMAGE_TAG.trim() : "v1.0.${env.BUILD_NUMBER}-${env.GIT_SHORT_SHA}"
-                    echo "Checked out commit ${env.GIT_SHORT_SHA}; release tag = ${env.RELEASE_TAG}"
+                    env.GIT_SHORT_SHA    = sh(script: 'git rev-parse --short HEAD', returnStdout: true).trim()
+                    env.RELEASE_TAG      = params.IMAGE_TAG?.trim() ? params.IMAGE_TAG.trim() : "v1.0.${env.BUILD_NUMBER}-${env.GIT_SHORT_SHA}"
+                    env.LOCAL_NGINX_PORT = params.LOCAL_NGINX_PORT?.trim() ?: '8088'
+                    echo "Checked out commit ${env.GIT_SHORT_SHA}; release tag = ${env.RELEASE_TAG}; local nginx port = ${env.LOCAL_NGINX_PORT}"
                 }
             }
         }
