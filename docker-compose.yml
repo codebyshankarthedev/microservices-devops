@@ -1,0 +1,178 @@
+volumes:
+  userdb_vol:
+  productdb_vol:
+  orderdb_vol:
+
+networks:
+  micro_network:
+    name: micro_network
+    driver: bridge
+
+services:
+  user-db:
+    image: mysql:8.0
+    container_name: cuser_dbase
+    command: --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_ROOT_PASSWORD: ${USER_DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${USER_DB_NAME}
+      MYSQL_USER: ${USER_DB_USER}
+      MYSQL_PASSWORD: ${USER_DB_PASSWORD}
+    volumes:
+      - userdb_vol:/var/lib/mysql
+    networks:
+      - micro_network
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+
+  product-db:
+    image: mysql:8.0
+    container_name: cproduct_dbase
+    command: --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_ROOT_PASSWORD: ${PRODUCT_DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${PRODUCT_DB_NAME}
+      MYSQL_USER: ${PRODUCT_DB_USER}
+      MYSQL_PASSWORD: ${PRODUCT_DB_PASSWORD}
+    volumes:
+      - productdb_vol:/var/lib/mysql
+    networks:
+      - micro_network
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+
+  order-db:
+    image: mysql:8.0
+    container_name: corder_dbase
+    command: --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_ROOT_PASSWORD: ${ORDER_DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${ORDER_DB_NAME}
+      MYSQL_USER: ${ORDER_DB_USER}
+      MYSQL_PASSWORD: ${ORDER_DB_PASSWORD}
+    volumes:
+      - orderdb_vol:/var/lib/mysql
+    networks:
+      - micro_network
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+
+  user-api:
+    build:
+      context: ./user-service
+    image: microservices/user-service:${IMAGE_TAG:-1.0.0}
+    container_name: cuser-service
+    environment:
+      CONFIGURATION_SETUP: ${CONFIGURATION_SETUP:-config.ProductionConfig}
+      FLASK_SECRET_KEY: ${FLASK_SECRET_KEY}
+      SQLALCHEMY_DATABASE_URI: mysql+pymysql://${USER_DB_USER}:${USER_DB_PASSWORD}@user-db:3306/${USER_DB_NAME}
+    expose:
+      - "5001"
+    depends_on:
+      user-db:
+        condition: service_healthy
+    networks:
+      micro_network:
+        aliases:
+          - cuser-service
+          - user-api
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5001/api/users', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 25s
+    restart: unless-stopped
+
+  product-api:
+    build:
+      context: ./product-service
+    image: microservices/product-service:${IMAGE_TAG:-1.0.0}
+    container_name: cproduct-service
+    environment:
+      CONFIGURATION_SETUP: ${CONFIGURATION_SETUP:-config.ProductionConfig}
+      SQLALCHEMY_DATABASE_URI: mysql+pymysql://${PRODUCT_DB_USER}:${PRODUCT_DB_PASSWORD}@product-db:3306/${PRODUCT_DB_NAME}
+    expose:
+      - "5002"
+    depends_on:
+      product-db:
+        condition: service_healthy
+    networks:
+      micro_network:
+        aliases:
+          - cproduct-service
+          - product-api
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5002/api/products', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 25s
+    restart: unless-stopped
+
+  order-api:
+    build:
+      context: ./order-service
+    image: microservices/order-service:${IMAGE_TAG:-1.0.0}
+    container_name: corder-service
+    environment:
+      CONFIGURATION_SETUP: ${CONFIGURATION_SETUP:-config.ProductionConfig}
+      SQLALCHEMY_DATABASE_URI: mysql+pymysql://${ORDER_DB_USER}:${ORDER_DB_PASSWORD}@order-db:3306/${ORDER_DB_NAME}
+    expose:
+      - "5003"
+    depends_on:
+      order-db:
+        condition: service_healthy
+      user-api:
+        condition: service_healthy
+    networks:
+      micro_network:
+        aliases:
+          - corder-service
+          - order-api
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5003/api/orders', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 25s
+    restart: unless-stopped
+
+  nginx:
+    build:
+      context: ./nginx
+    image: microservices/nginx-gateway:${IMAGE_TAG:-1.0.0}
+    container_name: cnginx-gateway
+    ports:
+      - "${NGINX_PORT:-80}:80"
+    depends_on:
+      user-api:
+        condition: service_healthy
+      product-api:
+        condition: service_healthy
+      order-api:
+        condition: service_healthy
+    networks:
+      - micro_network
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
