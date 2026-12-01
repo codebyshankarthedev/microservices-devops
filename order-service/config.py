@@ -21,7 +21,10 @@ class DevelopmentConfig(Config):
 class ProductionConfig(Config):
     ENV = "production"
     DEBUG = False
-    SQLALCHEMY_DATABASE_URI = 'mysql+pymysql://cloudacademy:pfm_2020@order-db:3306/order'
+    SQLALCHEMY_DATABASE_URI = os.environ.get(
+        "SQLALCHEMY_DATABASE_URI",
+        "mysql+pymysql://cloudacademy:pfm_2020@order-db:3306/order",
+    )
     SQLALCHEMY_ECHO = False
 
 
