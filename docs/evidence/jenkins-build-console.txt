@@ -1,0 +1,574 @@
+﻿Started by user admin
+Checking out git file:///workspace/microservices-devops into /var/jenkins_home/workspace/microservices-cicd@script/4b2d1f9cd22ad1c82fcb2f69e4fd1bd53353b442ce0a4ea32e160780bac13c76 to read Jenkinsfile
+The recommended git tool is: NONE
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/microservices-cicd@script/4b2d1f9cd22ad1c82fcb2f69e4fd1bd53353b442ce0a4ea32e160780bac13c76/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url file:///workspace/microservices-devops # timeout=10
+Fetching upstream changes from file:///workspace/microservices-devops
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- file:///workspace/microservices-devops +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+Checking out Revision 47acbb204cb301675c908531d6a7b2debc7509e3 (refs/remotes/origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 47acbb204cb301675c908531d6a7b2debc7509e3 # timeout=10
+Commit message: "Merge Jenkins .env lookup fix into main"
+ > git rev-list --no-walk e29d18bb3f90d0df10fad828cf888d6558b966d4 # timeout=10
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/microservices-cicd
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+The recommended git tool is: NONE
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/microservices-cicd/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url file:///workspace/microservices-devops # timeout=10
+Fetching upstream changes from file:///workspace/microservices-devops
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- file:///workspace/microservices-devops +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+Checking out Revision 47acbb204cb301675c908531d6a7b2debc7509e3 (refs/remotes/origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 47acbb204cb301675c908531d6a7b2debc7509e3 # timeout=10
+Commit message: "Merge Jenkins .env lookup fix into main"
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] timeout
+[2026-12-01T17:40:06.329Z] Timeout set to expire in 20 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] checkout
+[2026-12-01T17:40:06.441Z] The recommended git tool is: NONE
+[2026-12-01T17:40:06.441Z] No credentials specified
+[2026-12-01T17:40:06.442Z]  > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/microservices-cicd/.git # timeout=10
+[2026-12-01T17:40:06.446Z] Fetching changes from the remote Git repository
+[2026-12-01T17:40:06.448Z]  > git config remote.origin.url file:///workspace/microservices-devops # timeout=10
+[2026-12-01T17:40:06.452Z] Fetching upstream changes from file:///workspace/microservices-devops
+[2026-12-01T17:40:06.452Z]  > git --version # timeout=10
+[2026-12-01T17:40:06.456Z]  > git --version # 'git version 2.47.3'
+[2026-12-01T17:40:06.456Z]  > git fetch --tags --force --progress -- file:///workspace/microservices-devops +refs/heads/*:refs/remotes/origin/* # timeout=10
+[2026-12-01T17:40:06.564Z]  > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+[2026-12-01T17:40:06.570Z] Checking out Revision 47acbb204cb301675c908531d6a7b2debc7509e3 (refs/remotes/origin/main)
+[2026-12-01T17:40:06.570Z]  > git config core.sparsecheckout # timeout=10
+[2026-12-01T17:40:06.574Z]  > git checkout -f 47acbb204cb301675c908531d6a7b2debc7509e3 # timeout=10
+[2026-12-01T17:40:06.581Z] Commit message: "Merge Jenkins .env lookup fix into main"
+[Pipeline] sh
+[2026-12-01T17:40:06.870Z] + git rev-parse --short HEAD
+[Pipeline] echo
+[2026-12-01T17:40:06.938Z] Checked out commit 47acbb2; release tag = v1.0.4-47acbb2; local nginx port = 8088
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Validate)
+[Pipeline] sh
+[2026-12-01T17:40:07.321Z] + set -euo pipefail
+[2026-12-01T17:40:07.321Z] + [ ! -f .env ]
+[2026-12-01T17:40:07.321Z] + [ -f /workspace/microservices-devops/.env ]
+[2026-12-01T17:40:07.321Z] + cp /workspace/microservices-devops/.env .env
+[2026-12-01T17:40:07.321Z] + NGINX_PORT=8088 IMAGE_TAG=v1.0.4-47acbb2 docker compose -f docker-compose.yml config --quiet
+[2026-12-01T17:40:07.321Z] + docker build -f nginx/Dockerfile -t microservices/nginx-validate:v1.0.4-47acbb2 nginx
+[2026-12-01T17:40:07.321Z] DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+[2026-12-01T17:40:07.322Z]             Install the buildx component to build images with BuildKit:
+[2026-12-01T17:40:07.322Z]             https://docs.docker.com/go/buildx/
+[2026-12-01T17:40:07.322Z] 
+[2026-12-01T17:40:07.322Z] Sending build context to Docker daemon  5.632kB[2026-12-01T17:40:07.322Z] 
+[2026-12-01T17:40:07.322Z] Step 1/3 : FROM nginx:1.27-alpine
+[2026-12-01T17:40:07.322Z]  ---> 65645c7bb6a0
+[2026-12-01T17:40:07.322Z] Step 2/3 : COPY nginx.conf /etc/nginx/nginx.conf
+[2026-12-01T17:40:07.322Z]  ---> Using cache
+[2026-12-01T17:40:07.322Z]  ---> 5ead215ab9ab
+[2026-12-01T17:40:07.322Z] Step 3/3 : RUN nginx -t
+[2026-12-01T17:40:07.322Z]  ---> Using cache
+[2026-12-01T17:40:07.322Z]  ---> d7c71ae3ba16
+[2026-12-01T17:40:07.322Z] Successfully built d7c71ae3ba16
+[2026-12-01T17:40:07.322Z] Successfully tagged microservices/nginx-validate:v1.0.4-47acbb2
+[2026-12-01T17:40:07.573Z] + command -v terraform
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build)
+[Pipeline] sh
+[2026-12-01T17:40:07.983Z] + set -euo pipefail
+[2026-12-01T17:40:07.983Z] + NGINX_PORT=8088 IMAGE_TAG=v1.0.4-47acbb2 docker compose -f docker-compose.yml build
+[2026-12-01T17:40:07.983Z] time="2026-12-01T17:40:07Z" level=warning msg="buildx Docker CLI plugin not found: falling back to the classic builder. BuildKit-only build features (multi-arch, secrets, ssh, additional contexts, ...) will not be available"
+[2026-12-01T17:40:07.983Z]  Image microservices/user-service:v1.0.4-47acbb2 Building 
+[2026-12-01T17:40:07.983Z]  Image microservices/product-service:v1.0.4-47acbb2 Building 
+[2026-12-01T17:40:07.983Z]  Image microservices/user-service:v1.0.4-47acbb2 Building 
+[2026-12-01T17:40:07.983Z]  Image microservices/product-service:v1.0.4-47acbb2 Building 
+[2026-12-01T17:40:07.983Z] Sending build context to Docker daemon  3.299kB[2026-12-01T17:40:07.983Z] 
+[2026-12-01T17:40:07.983Z] Sending build context to Docker daemon  4.251kB[2026-12-01T17:40:07.983Z] 
+[2026-12-01T17:40:07.983Z] Step 1/12 : FROM python:3.7-slim
+[2026-12-01T17:40:07.983Z] Step 1/12 : FROM python:3.7-slim
+[2026-12-01T17:40:07.983Z]  ---> b53f496ca43e
+[2026-12-01T17:40:07.983Z] Step 2/12 : ENV PYTHONDONTWRITEBYTECODE=1     PYTHONUNBUFFERED=1
+[2026-12-01T17:40:07.983Z]  ---> b53f496ca43e
+[2026-12-01T17:40:07.983Z] Step 2/12 : ENV PYTHONDONTWRITEBYTECODE=1     PYTHONUNBUFFERED=1
+[2026-12-01T17:40:07.983Z]  ---> Using cache
+[2026-12-01T17:40:07.983Z]  ---> 23745bf9f30a
+[2026-12-01T17:40:07.983Z] Step 3/12 : WORKDIR /productapp
+[2026-12-01T17:40:07.983Z]  ---> Using cache
+[2026-12-01T17:40:07.983Z]  ---> 23745bf9f30a
+[2026-12-01T17:40:07.983Z] Step 3/12 : WORKDIR /userapp
+[2026-12-01T17:40:07.983Z]  ---> Using cache
+[2026-12-01T17:40:07.983Z]  ---> 38ef7530fadf
+[2026-12-01T17:40:07.983Z] Step 4/12 : COPY requirements.txt /userapp/requirements.txt
+[2026-12-01T17:40:07.983Z]  ---> Using cache
+[2026-12-01T17:40:07.983Z]  ---> b3da7174cd32
+[2026-12-01T17:40:07.983Z] Step 5/12 : RUN pip install --no-cache-dir -r requirements.txt
+[2026-12-01T17:40:07.983Z]  ---> Using cache
+[2026-12-01T17:40:07.983Z]  ---> 90d7a7b6f5e2
+[2026-12-01T17:40:07.983Z] Step 6/12 : COPY . /userapp
+[2026-12-01T17:40:07.983Z]  ---> Using cache
+[2026-12-01T17:40:07.983Z]  ---> 6a8952f355ab
+[2026-12-01T17:40:07.983Z] Step 7/12 : RUN addgroup --system appgroup && adduser --system --ingroup appgroup appuser     && chown -R appuser:appgroup /userapp
+[2026-12-01T17:40:08.234Z]  ---> Using cache
+[2026-12-01T17:40:08.234Z]  ---> ef9d6cbffd50
+[2026-12-01T17:40:08.234Z] Step 8/12 : USER appuser
+[2026-12-01T17:40:08.234Z]  ---> Running in f5a8fd9e6911
+[2026-12-01T17:40:08.234Z]  ---> Using cache
+[2026-12-01T17:40:08.234Z]  ---> 874459cc6bb7
+[2026-12-01T17:40:08.234Z] Step 9/12 : EXPOSE 5001
+[2026-12-01T17:40:08.235Z]  ---> Using cache
+[2026-12-01T17:40:08.235Z]  ---> f6c9578282fd
+[2026-12-01T17:40:08.235Z] Step 10/12 : HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3   CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5001/api/users', timeout=3)" || exit 1
+[2026-12-01T17:40:08.235Z]  ---> Using cache
+[2026-12-01T17:40:08.235Z]  ---> 5c73d34becb0
+[2026-12-01T17:40:08.235Z] Step 11/12 : CMD ["python", "entrypoint.py"]
+[2026-12-01T17:40:08.235Z]  ---> Using cache
+[2026-12-01T17:40:08.235Z]  ---> 73376e80f51c
+[2026-12-01T17:40:08.235Z] Step 12/12 : LABEL com.docker.compose.image.builder=classic
+[2026-12-01T17:40:08.235Z]  ---> Using cache
+[2026-12-01T17:40:08.235Z]  ---> ded77d40f6d9
+[2026-12-01T17:40:08.235Z] Successfully built ded77d40f6d9
+[2026-12-01T17:40:08.235Z] Successfully tagged microservices/user-service:v1.0.4-47acbb2
+[2026-12-01T17:40:08.235Z]  Image microservices/user-service:v1.0.4-47acbb2 Built 
+[2026-12-01T17:40:08.235Z]  Image microservices/user-service:v1.0.4-47acbb2 Built 
+[2026-12-01T17:40:08.486Z]  Image microservices/order-service:v1.0.4-47acbb2 Building 
+[2026-12-01T17:40:08.486Z]  Image microservices/order-service:v1.0.4-47acbb2 Building 
+[2026-12-01T17:40:08.486Z] Sending build context to Docker daemon  3.894kB[2026-12-01T17:40:08.486Z] 
+[2026-12-01T17:40:08.486Z] Step 1/12 : FROM python:3.7-slim
+[2026-12-01T17:40:08.486Z]  ---> b53f496ca43e
+[2026-12-01T17:40:08.486Z] Step 2/12 : ENV PYTHONDONTWRITEBYTECODE=1     PYTHONUNBUFFERED=1
+[2026-12-01T17:40:08.487Z]  ---> Using cache
+[2026-12-01T17:40:08.487Z]  ---> 23745bf9f30a
+[2026-12-01T17:40:08.487Z] Step 3/12 : WORKDIR /orderapp
+[2026-12-01T17:40:08.487Z]  ---> Using cache
+[2026-12-01T17:40:08.487Z]  ---> 5a85ef0d7d80
+[2026-12-01T17:40:08.487Z] Step 4/12 : COPY requirements.txt /orderapp/requirements.txt
+[2026-12-01T17:40:08.487Z]  ---> Using cache
+[2026-12-01T17:40:08.487Z]  ---> f12366fabc69
+[2026-12-01T17:40:08.487Z] Step 5/12 : RUN pip install --no-cache-dir -r requirements.txt
+[2026-12-01T17:40:08.487Z]  ---> Using cache
+[2026-12-01T17:40:08.487Z]  ---> 7cb111264e47
+[2026-12-01T17:40:08.487Z] Step 6/12 : COPY . /orderapp
+[2026-12-01T17:40:08.487Z]  ---> Using cache
+[2026-12-01T17:40:08.487Z]  ---> 96fe50304f7a
+[2026-12-01T17:40:08.487Z] Step 7/12 : RUN addgroup --system appgroup && adduser --system --ingroup appgroup appuser     && chown -R appuser:appgroup /orderapp
+[2026-12-01T17:40:08.487Z]  ---> Using cache
+[2026-12-01T17:40:08.487Z]  ---> 1e38d3a7ab68
+[2026-12-01T17:40:08.487Z] Step 8/12 : USER appuser
+[2026-12-01T17:40:08.739Z]  ---> Using cache
+[2026-12-01T17:40:08.739Z]  ---> 6486ff623bc4
+[2026-12-01T17:40:08.739Z] Step 9/12 : EXPOSE 5003
+[2026-12-01T17:40:08.739Z]  ---> Using cache
+[2026-12-01T17:40:08.739Z]  ---> 8280626cbbde
+[2026-12-01T17:40:08.739Z] Step 10/12 : HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3   CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5003/api/orders', timeout=3)" || exit 1
+[2026-12-01T17:40:08.739Z]  ---> Using cache
+[2026-12-01T17:40:08.739Z]  ---> 44bfdc4e7324
+[2026-12-01T17:40:08.739Z] Step 11/12 : CMD ["python", "entrypoint.py"]
+[2026-12-01T17:40:08.739Z]  ---> Using cache
+[2026-12-01T17:40:08.739Z]  ---> dd768c3fb54a
+[2026-12-01T17:40:08.739Z] Step 12/12 : LABEL com.docker.compose.image.builder=classic
+[2026-12-01T17:40:08.739Z]  ---> Using cache
+[2026-12-01T17:40:08.739Z]  ---> a0256ae2ed5c
+[2026-12-01T17:40:08.739Z] Successfully built a0256ae2ed5c
+[2026-12-01T17:40:08.739Z] Successfully tagged microservices/order-service:v1.0.4-47acbb2
+[2026-12-01T17:40:08.739Z]  Image microservices/order-service:v1.0.4-47acbb2 Built 
+[2026-12-01T17:40:08.739Z]  Image microservices/order-service:v1.0.4-47acbb2 Built 
+[2026-12-01T17:40:09.292Z]  ---> Removed intermediate container f5a8fd9e6911
+[2026-12-01T17:40:09.292Z]  ---> 38d7e9727791
+[2026-12-01T17:40:09.292Z] Step 4/12 : COPY requirements.txt /productapp/requirements.txt
+[2026-12-01T17:40:10.205Z]  ---> 21e3d8aa4de2
+[2026-12-01T17:40:10.205Z] Step 5/12 : RUN pip install --no-cache-dir -r requirements.txt
+[2026-12-01T17:40:10.205Z]  ---> Running in 4c35c3ed3114
+[2026-12-01T17:40:13.434Z] Collecting alembic==1.4.2
+[2026-12-01T17:40:19.917Z]   Downloading alembic-1.4.2.tar.gz (1.1 MB)
+[2026-12-01T17:40:19.917Z]      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 1.8 MB/s eta 0:00:00
+[2026-12-01T17:40:19.917Z]   Installing build dependencies: started
+[2026-12-01T17:40:55.483Z]   Installing build dependencies: finished with status 'done'
+[2026-12-01T17:40:55.483Z]   Getting requirements to build wheel: started
+[2026-12-01T17:40:55.483Z]   Getting requirements to build wheel: finished with status 'done'
+[2026-12-01T17:40:55.483Z]   Preparing metadata (pyproject.toml): started
+[2026-12-01T17:40:55.483Z]   Preparing metadata (pyproject.toml): finished with status 'done'
+[2026-12-01T17:40:55.483Z] Collecting autoenv==1.0.0
+[2026-12-01T17:40:55.483Z]   Downloading autoenv-1.0.0.tar.gz (1.6 kB)
+[2026-12-01T17:40:55.483Z]   Preparing metadata (setup.py): started
+[2026-12-01T17:40:55.483Z]   Preparing metadata (setup.py): finished with status 'done'
+[2026-12-01T17:40:55.483Z] Collecting blinker==1.4
+[2026-12-01T17:40:55.483Z]   Downloading blinker-1.4.tar.gz (111 kB)
+[2026-12-01T17:40:55.483Z]      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 111.5/111.5 kB 2.4 MB/s eta 0:00:00
+[2026-12-01T17:40:55.483Z]   Preparing metadata (setup.py): started
+[2026-12-01T17:40:55.483Z]   Preparing metadata (setup.py): finished with status 'done'
+[2026-12-01T17:40:55.483Z] Collecting certifi==2019.11.28
+[2026-12-01T17:40:55.483Z]   Downloading certifi-2019.11.28-py2.py3-none-any.whl (156 kB)
+[2026-12-01T17:40:55.483Z]      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 156.0/156.0 kB 2.2 MB/s eta 0:00:00
+[2026-12-01T17:40:55.483Z] Collecting cffi==1.14.0
+[2026-12-01T17:40:55.483Z]   Downloading cffi-1.14.0-cp37-cp37m-manylinux1_x86_64.whl (400 kB)
+[2026-12-01T17:40:55.734Z]      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 400.7/400.7 kB 4.4 MB/s eta 0:00:00
+[2026-12-01T17:40:56.285Z] Collecting chardet==3.0.4
+[2026-12-01T17:41:09.400Z] [91m  WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='files.pythonhosted.org', port=443): Read timed out. (read timeout=15)")': /packages/bc/a9/01ffebfb562e4274b6487b4bb1ddec7ca55ec7510b22e4c51f14098443b8/chardet-3.0.4-py2.py3-none-any.whl
+[2026-12-01T17:41:27.369Z] [0m[91m  WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x7137b7a28210>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /packages/bc/a9/01ffebfb562e4274b6487b4bb1ddec7ca55ec7510b22e4c51f14098443b8/chardet-3.0.4-py2.py3-none-any.whl
+[2026-12-01T17:41:41.928Z] [0m[91m  WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x7137b7c444d0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /packages/bc/a9/01ffebfb562e4274b6487b4bb1ddec7ca55ec7510b22e4c51f14098443b8/chardet-3.0.4-py2.py3-none-any.whl
+[2026-12-01T17:41:56.757Z] [0m  Downloading chardet-3.0.4-py2.py3-none-any.whl (133 kB)
+[2026-12-01T17:41:57.008Z]      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 133.4/133.4 kB 1.1 MB/s eta 0:00:00
+[2026-12-01T17:41:57.559Z] Collecting click==7.1.1
+[2026-12-01T17:41:57.810Z]   Downloading click-7.1.1-py2.py3-none-any.whl (82 kB)
+[2026-12-01T17:41:57.810Z]      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 82.8/82.8 kB 5.1 MB/s eta 0:00:00
+[2026-12-01T17:41:58.361Z] Collecting cryptography==2.8
+[2026-12-01T17:41:58.361Z]   Downloading cryptography-2.8-cp34-abi3-manylinux2010_x86_64.whl (2.3 MB)
+[2026-12-01T17:41:58.612Z]      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 8.7 MB/s eta 0:00:00
+[2026-12-01T17:41:58.863Z] Collecting dnspython==1.16.0
+[2026-12-01T17:41:58.864Z]   Downloading dnspython-1.16.0-py2.py3-none-any.whl (188 kB)
+[2026-12-01T17:41:58.864Z]      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 188.4/188.4 kB 24.2 MB/s eta 0:00:00
+[2026-12-01T17:41:58.864Z] Collecting dominate==2.5.1
+[2026-12-01T17:41:59.114Z]   Downloading dominate-2.5.1-py2.py3-none-any.whl (29 kB)
+[2026-12-01T17:41:59.114Z] Collecting Flask==1.1.1
+[2026-12-01T17:41:59.114Z]   Downloading Flask-1.1.1-py2.py3-none-any.whl (94 kB)
+[2026-12-01T17:41:59.115Z]      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.5/94.5 kB 12.2 MB/s eta 0:00:00
+[2026-12-01T17:41:59.115Z] Collecting Flask-Bootstrap==3.3.7.1
+[2026-12-01T17:41:59.365Z]   Downloading Flask-Bootstrap-3.3.7.1.tar.gz (456 kB)
+[2026-12-01T17:41:59.365Z]      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 456.4/456.4 kB 5.6 MB/s eta 0:00:00
+[2026-12-01T17:41:59.365Z]   Preparing metadata (setup.py): started
+[2026-12-01T17:41:59.916Z]   Preparing metadata (setup.py): finished with status 'done'
+[2026-12-01T17:41:59.916Z] Collecting Flask-DotEnv==0.1.2
+[2026-12-01T17:41:59.916Z]   Downloading Flask-DotEnv-0.1.2.tar.gz (4.0 kB)
+[2026-12-01T17:41:59.916Z]   Preparing metadata (setup.py): started
+[2026-12-01T17:42:00.468Z]   Preparing metadata (setup.py): finished with status 'done'
+[2026-12-01T17:42:00.468Z] Collecting Flask-Login==0.5.0
+[2026-12-01T17:42:00.719Z]   Downloading Flask_Login-0.5.0-py2.py3-none-any.whl (16 kB)
+[2026-12-01T17:42:00.719Z] Collecting Flask-Migrate==2.5.3
+[2026-12-01T17:42:00.719Z]   Downloading Flask_Migrate-2.5.3-py2.py3-none-any.whl (13 kB)
+[2026-12-01T17:42:00.719Z] Collecting Flask-SQLAlchemy==2.4.1
+[2026-12-01T17:42:00.970Z]   Downloading Flask_SQLAlchemy-2.4.1-py2.py3-none-any.whl (17 kB)
+[2026-12-01T17:42:00.970Z] Collecting Flask-Uploads==0.2.1
+[2026-12-01T17:42:00.970Z]   Downloading Flask-Uploads-0.2.1.tar.gz (7.6 kB)
+[2026-12-01T17:42:00.970Z]   Preparing metadata (setup.py): started
+[2026-12-01T17:42:01.521Z]   Preparing metadata (setup.py): finished with status 'done'
+[2026-12-01T17:42:01.521Z] Collecting Flask-WTF==0.14.3
+[2026-12-01T17:42:01.521Z]   Downloading Flask_WTF-0.14.3-py2.py3-none-any.whl (13 kB)
+[2026-12-01T17:42:01.521Z] Collecting idna==2.9
+[2026-12-01T17:42:01.521Z]   Downloading idna-2.9-py2.py3-none-any.whl (58 kB)
+[2026-12-01T17:42:01.521Z]      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 58.4/58.4 kB 10.4 MB/s eta 0:00:00
+[2026-12-01T17:42:01.771Z] Collecting itsdangerous==1.1.0
+[2026-12-01T17:42:01.771Z]   Downloading itsdangerous-1.1.0-py2.py3-none-any.whl (16 kB)
+[2026-12-01T17:42:01.771Z] Collecting Jinja2==2.11.1
+[2026-12-01T17:42:01.771Z]   Downloading Jinja2-2.11.1-py2.py3-none-any.whl (126 kB)
+[2026-12-01T17:42:01.771Z]      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.7/126.7 kB 12.8 MB/s eta 0:00:00
+[2026-12-01T17:42:02.022Z] Collecting Mako==1.1.2
+[2026-12-01T17:42:02.022Z]   Downloading Mako-1.1.2-py2.py3-none-any.whl (75 kB)
+[2026-12-01T17:42:02.022Z]      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 75.5/75.5 kB 31.5 MB/s eta 0:00:00
+[2026-12-01T17:42:02.273Z] Collecting MarkupSafe==1.1.1
+[2026-12-01T17:42:02.273Z]   Downloading MarkupSafe-1.1.1-cp37-cp37m-manylinux2010_x86_64.whl (33 kB)
+[2026-12-01T17:42:02.273Z] Collecting marshmallow==3.5.1
+[2026-12-01T17:42:02.523Z]   Downloading marshmallow-3.5.1-py2.py3-none-any.whl (45 kB)
+[2026-12-01T17:42:02.523Z]      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.5/45.5 kB 67.7 MB/s eta 0:00:00
+[2026-12-01T17:42:02.774Z] Collecting passlib==1.7.2
+[2026-12-01T17:42:02.774Z]   Downloading passlib-1.7.2-py2.py3-none-any.whl (507 kB)
+[2026-12-01T17:42:02.774Z]      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 507.8/507.8 kB 9.1 MB/s eta 0:00:00
+[2026-12-01T17:42:03.325Z] Collecting protobuf==3.6.1
+[2026-12-01T17:42:03.325Z]   Downloading protobuf-3.6.1-cp37-cp37m-manylinux1_x86_64.whl (1.1 MB)
+[2026-12-01T17:42:03.325Z]      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 14.2 MB/s eta 0:00:00
+[2026-12-01T17:42:03.576Z] Collecting pycparser==2.20
+[2026-12-01T17:42:03.576Z]   Downloading pycparser-2.20-py2.py3-none-any.whl (112 kB)
+[2026-12-01T17:42:03.576Z]      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 112.0/112.0 kB 28.6 MB/s eta 0:00:00
+[2026-12-01T17:42:03.576Z] Collecting PyMySQL==0.9.3
+[2026-12-01T17:42:03.576Z]   Downloading PyMySQL-0.9.3-py2.py3-none-any.whl (47 kB)
+[2026-12-01T17:42:03.827Z]      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 47.7/47.7 kB 9.9 MB/s eta 0:00:00
+[2026-12-01T17:42:03.827Z] Collecting python-dateutil==2.8.1
+[2026-12-01T17:42:03.827Z]   Downloading python_dateutil-2.8.1-py2.py3-none-any.whl (227 kB)
+[2026-12-01T17:42:03.827Z]      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 227.2/227.2 kB 25.0 MB/s eta 0:00:00
+[2026-12-01T17:42:04.078Z] Collecting python-dotenv==0.12.0
+[2026-12-01T17:42:04.078Z]   Downloading python_dotenv-0.12.0-py2.py3-none-any.whl (17 kB)
+[2026-12-01T17:42:04.078Z] Collecting python-editor==1.0.4
+[2026-12-01T17:42:04.330Z]   Downloading python_editor-1.0.4-py3-none-any.whl (4.9 kB)
+[2026-12-01T17:42:04.330Z] Collecting requests==2.23.0
+[2026-12-01T17:42:04.330Z]   Downloading requests-2.23.0-py2.py3-none-any.whl (58 kB)
+[2026-12-01T17:42:04.330Z]      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 58.4/58.4 kB 5.8 MB/s eta 0:00:00
+[2026-12-01T17:42:04.330Z] Collecting six==1.14.0
+[2026-12-01T17:42:04.581Z]   Downloading six-1.14.0-py2.py3-none-any.whl (10 kB)
+[2026-12-01T17:42:05.493Z] Collecting SQLAlchemy==1.3.15
+[2026-12-01T17:42:05.744Z]   Downloading SQLAlchemy-1.3.15.tar.gz (6.1 MB)
+[2026-12-01T17:42:05.994Z]      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.1/6.1 MB 16.2 MB/s eta 0:00:00
+[2026-12-01T17:42:06.245Z]   Installing build dependencies: started
+[2026-12-01T17:42:06.583Z]   Installing build dependencies: finished with status 'done'
+[2026-12-01T17:42:06.583Z]   Getting requirements to build wheel: started
+[2026-12-01T17:42:06.583Z]   Getting requirements to build wheel: finished with status 'done'
+[2026-12-01T17:42:06.583Z]   Preparing metadata (pyproject.toml): started
+[2026-12-01T17:42:06.833Z]   Preparing metadata (pyproject.toml): finished with status 'done'
+[2026-12-01T17:42:07.084Z] Collecting urllib3==1.25.8
+[2026-12-01T17:42:07.084Z]   Downloading urllib3-1.25.8-py2.py3-none-any.whl (125 kB)
+[2026-12-01T17:42:07.084Z]      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 125.6/125.6 kB 16.8 MB/s eta 0:00:00
+[2026-12-01T17:42:07.334Z] Collecting visitor==0.1.3
+[2026-12-01T17:42:07.334Z]   Downloading visitor-0.1.3.tar.gz (3.3 kB)
+[2026-12-01T17:42:07.334Z]   Preparing metadata (setup.py): started
+[2026-12-01T17:42:07.585Z]   Preparing metadata (setup.py): finished with status 'done'
+[2026-12-01T17:42:07.835Z] Collecting Werkzeug==1.0.1
+[2026-12-01T17:42:07.835Z]   Downloading Werkzeug-1.0.1-py2.py3-none-any.whl (298 kB)
+[2026-12-01T17:42:07.835Z]      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 298.6/298.6 kB 28.2 MB/s eta 0:00:00
+[2026-12-01T17:42:07.835Z] Collecting WTForms==2.2.1
+[2026-12-01T17:42:08.086Z]   Downloading WTForms-2.2.1-py2.py3-none-any.whl (166 kB)
+[2026-12-01T17:42:08.086Z]      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 166.4/166.4 kB 6.2 MB/s eta 0:00:00
+[2026-12-01T17:42:08.336Z] Requirement already satisfied: setuptools in /usr/local/lib/python3.7/site-packages (from protobuf==3.6.1->-r requirements.txt (line 26)) (57.5.0)
+[2026-12-01T17:42:08.336Z] Building wheels for collected packages: alembic, autoenv, blinker, Flask-Bootstrap, Flask-DotEnv, Flask-Uploads, SQLAlchemy, visitor
+[2026-12-01T17:42:08.336Z]   Building wheel for alembic (pyproject.toml): started
+[2026-12-01T17:42:08.887Z]   Building wheel for alembic (pyproject.toml): finished with status 'done'
+[2026-12-01T17:42:08.887Z]   Created wheel for alembic: filename=alembic-1.4.2-py2.py3-none-any.whl size=159532 sha256=9f30900a3b979f16e70bf06ad6fb3f157936313420a9052b78ad5d63ac09083a
+[2026-12-01T17:42:08.887Z]   Stored in directory: /tmp/pip-ephem-wheel-cache-4uhh17ts/wheels/4e/b5/00/f93fe1c90b3d501774e91e2e99987f49d16019e40e4bd3afc3
+[2026-12-01T17:42:08.887Z]   Building wheel for autoenv (setup.py): started
+[2026-12-01T17:42:09.438Z]   Building wheel for autoenv (setup.py): finished with status 'done'
+[2026-12-01T17:42:09.438Z]   Created wheel for autoenv: filename=autoenv-1.0.0-py3-none-any.whl size=2078 sha256=3476569d0d9226c29ede77b3927fe631e003a60f2313811591d5bfb16d2ca29e
+[2026-12-01T17:42:09.438Z]   Stored in directory: /tmp/pip-ephem-wheel-cache-4uhh17ts/wheels/8a/68/e2/c62ed03582d071124480322df9b06a5c9f300bcfb4ffcd59a1
+[2026-12-01T17:42:09.438Z]   Building wheel for blinker (setup.py): started
+[2026-12-01T17:42:09.989Z]   Building wheel for blinker (setup.py): finished with status 'done'
+[2026-12-01T17:42:09.989Z]   Created wheel for blinker: filename=blinker-1.4-py3-none-any.whl size=13478 sha256=8aff68af394203658e951bef9a27c2cddbc383930734e08ba97ab9ba42f03c3d
+[2026-12-01T17:42:09.989Z]   Stored in directory: /tmp/pip-ephem-wheel-cache-4uhh17ts/wheels/22/f5/18/df711b66eb25b21325c132757d4314db9ac5e8dabeaf196eab
+[2026-12-01T17:42:09.989Z]   Building wheel for Flask-Bootstrap (setup.py): started
+[2026-12-01T17:42:10.540Z]   Building wheel for Flask-Bootstrap (setup.py): finished with status 'done'
+[2026-12-01T17:42:10.540Z]   Created wheel for Flask-Bootstrap: filename=Flask_Bootstrap-3.3.7.1-py3-none-any.whl size=460120 sha256=b3c0fd49c9f7ee3d7f700912ec65dc0c40dbb605a09e7f57f4eceb04b30a939c
+[2026-12-01T17:42:10.540Z]   Stored in directory: /tmp/pip-ephem-wheel-cache-4uhh17ts/wheels/67/a2/d6/50d039c9b59b4caca6d7b53839c8100354a52ab7553d2456eb
+[2026-12-01T17:42:10.540Z]   Building wheel for Flask-DotEnv (setup.py): started
+[2026-12-01T17:42:11.091Z]   Building wheel for Flask-DotEnv (setup.py): finished with status 'done'
+[2026-12-01T17:42:11.091Z]   Created wheel for Flask-DotEnv: filename=Flask_DotEnv-0.1.2-py3-none-any.whl size=2635 sha256=5aaa4059bda38a4c6f3cdc3bddb83610b58ac58c713f436945295a738a7a6d70
+[2026-12-01T17:42:11.091Z]   Stored in directory: /tmp/pip-ephem-wheel-cache-4uhh17ts/wheels/11/0f/3a/b2faa04021329dc50486dc18398f6a351ee54d199862d4ab70
+[2026-12-01T17:42:11.091Z]   Building wheel for Flask-Uploads (setup.py): started
+[2026-12-01T17:42:11.642Z]   Building wheel for Flask-Uploads (setup.py): finished with status 'done'
+[2026-12-01T17:42:11.642Z]   Created wheel for Flask-Uploads: filename=Flask_Uploads-0.2.1-py3-none-any.whl size=8064 sha256=59cee2dd56214ebdf2b193f0beaab22922bb7813697788fe7a78130c2d5957b4
+[2026-12-01T17:42:11.642Z]   Stored in directory: /tmp/pip-ephem-wheel-cache-4uhh17ts/wheels/ac/f2/8a/652b34371f02b73cfd18126d14d1c6d31736e6a346c737962b
+[2026-12-01T17:42:11.642Z]   Building wheel for SQLAlchemy (pyproject.toml): started
+[2026-12-01T17:42:12.193Z]   Building wheel for SQLAlchemy (pyproject.toml): finished with status 'done'
+[2026-12-01T17:42:12.193Z]   Created wheel for SQLAlchemy: filename=SQLAlchemy-1.3.15-cp37-cp37m-linux_x86_64.whl size=1170678 sha256=f6833406ce48964e0bd213aea14d7f08de7827fb65e4e1f3d41aa23deb46aa18
+[2026-12-01T17:42:12.193Z]   Stored in directory: /tmp/pip-ephem-wheel-cache-4uhh17ts/wheels/27/96/77/0695ac3b6ad6c91d607f9a19cfb45cdf416e5b564b77a64a9b
+[2026-12-01T17:42:12.193Z]   Building wheel for visitor (setup.py): started
+[2026-12-01T17:42:12.744Z]   Building wheel for visitor (setup.py): finished with status 'done'
+[2026-12-01T17:42:12.744Z]   Created wheel for visitor: filename=visitor-0.1.3-py3-none-any.whl size=3942 sha256=ec1e863b49379d4e7608fb0ba65a4b57330c631f357866e052b42d6708111d92
+[2026-12-01T17:42:12.744Z]   Stored in directory: /tmp/pip-ephem-wheel-cache-4uhh17ts/wheels/64/34/11/053f47218984c9a31a00f911ed98dda036b867481dcc527a12
+[2026-12-01T17:42:12.744Z] Successfully built alembic autoenv blinker Flask-Bootstrap Flask-DotEnv Flask-Uploads SQLAlchemy visitor
+[2026-12-01T17:42:12.744Z] Installing collected packages: WTForms, visitor, python-editor, python-dotenv, PyMySQL, passlib, chardet, certifi, blinker, autoenv, Werkzeug, urllib3, SQLAlchemy, six, pycparser, marshmallow, MarkupSafe, itsdangerous, idna, dominate, dnspython, click, requests, python-dateutil, protobuf, Mako, Jinja2, cffi, Flask, cryptography, alembic, Flask-WTF, Flask-Uploads, Flask-SQLAlchemy, Flask-Login, Flask-DotEnv, Flask-Bootstrap, Flask-Migrate
+[2026-12-01T17:42:15.227Z] Successfully installed Flask-1.1.1 Flask-Bootstrap-3.3.7.1 Flask-DotEnv-0.1.2 Flask-Login-0.5.0 Flask-Migrate-2.5.3 Flask-SQLAlchemy-2.4.1 Flask-Uploads-0.2.1 Flask-WTF-0.14.3 Jinja2-2.11.1 Mako-1.1.2 MarkupSafe-1.1.1 PyMySQL-0.9.3 SQLAlchemy-1.3.15 WTForms-2.2.1 Werkzeug-1.0.1 alembic-1.4.2 autoenv-1.0.0 blinker-1.4 certifi-2019.11.28 cffi-1.14.0 chardet-3.0.4 click-7.1.1 cryptography-2.8 dnspython-1.16.0 dominate-2.5.1 idna-2.9 itsdangerous-1.1.0 marshmallow-3.5.1 passlib-1.7.2 protobuf-3.6.1 pycparser-2.20 python-dateutil-2.8.1 python-dotenv-0.12.0 python-editor-1.0.4 requests-2.23.0 six-1.14.0 urllib3-1.25.8 visitor-0.1.3
+[2026-12-01T17:42:15.227Z] [91mWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+[2026-12-01T17:42:15.227Z] [0m[91m
+[2026-12-01T17:42:15.227Z] [notice] A new release of pip is available: 23.0.1 -> 24.0
+[2026-12-01T17:42:15.227Z] [notice] To update, run: pip install --upgrade pip
+[2026-12-01T17:42:17.089Z] [0m ---> Removed intermediate container 4c35c3ed3114
+[2026-12-01T17:42:17.089Z]  ---> 8b44cbdb5832
+[2026-12-01T17:42:17.089Z] Step 6/12 : COPY . /productapp
+[2026-12-01T17:42:17.640Z]  ---> 56f2f322f5db
+[2026-12-01T17:42:17.640Z] Step 7/12 : RUN addgroup --system appgroup && adduser --system --ingroup appgroup appuser     && chown -R appuser:appgroup /productapp
+[2026-12-01T17:42:17.640Z]  ---> Running in 2f2b7b93c4d9
+[2026-12-01T17:42:17.891Z] Adding group `appgroup' (GID 101) ...
+[2026-12-01T17:42:17.891Z] Done.
+[2026-12-01T17:42:17.891Z] Adding system user `appuser' (UID 100) ...
+[2026-12-01T17:42:17.891Z] Adding new user `appuser' (UID 100) with group `appgroup' ...
+[2026-12-01T17:42:17.891Z] Not creating `/nonexistent'.
+[2026-12-01T17:42:18.802Z]  ---> Removed intermediate container 2f2b7b93c4d9
+[2026-12-01T17:42:18.802Z]  ---> ee552742f0c6
+[2026-12-01T17:42:18.802Z] Step 8/12 : USER appuser
+[2026-12-01T17:42:18.802Z]  ---> Running in 4beec85cbb6b
+[2026-12-01T17:42:19.353Z]  ---> Removed intermediate container 4beec85cbb6b
+[2026-12-01T17:42:19.353Z]  ---> 0017a157faa1
+[2026-12-01T17:42:19.353Z] Step 9/12 : EXPOSE 5002
+[2026-12-01T17:42:19.353Z]  ---> Running in 28c9db5d70e6
+[2026-12-01T17:42:19.903Z]  ---> Removed intermediate container 28c9db5d70e6
+[2026-12-01T17:42:19.903Z]  ---> 0fdcb2bf9aee
+[2026-12-01T17:42:19.903Z] Step 10/12 : HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3   CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5002/api/products', timeout=3)" || exit 1
+[2026-12-01T17:42:19.903Z]  ---> Running in dc8a26afa684
+[2026-12-01T17:42:20.455Z]  ---> Removed intermediate container dc8a26afa684
+[2026-12-01T17:42:20.455Z]  ---> 93ba29d7d714
+[2026-12-01T17:42:20.455Z] Step 11/12 : CMD ["python", "entrypoint.py"]
+[2026-12-01T17:42:20.455Z]  ---> Running in b5855f61584d
+[2026-12-01T17:42:21.006Z]  ---> Removed intermediate container b5855f61584d
+[2026-12-01T17:42:21.006Z]  ---> a89632a7d02e
+[2026-12-01T17:42:21.006Z] Step 12/12 : LABEL com.docker.compose.image.builder=classic
+[2026-12-01T17:42:21.006Z]  ---> Running in 0c888a11e2f7
+[2026-12-01T17:42:21.557Z]  ---> Removed intermediate container 0c888a11e2f7
+[2026-12-01T17:42:21.557Z]  ---> 8305de8db4e3
+[2026-12-01T17:42:21.557Z] Successfully built 8305de8db4e3
+[2026-12-01T17:42:21.557Z] Successfully tagged microservices/product-service:v1.0.4-47acbb2
+[2026-12-01T17:42:21.557Z]  Image microservices/product-service:v1.0.4-47acbb2 Built 
+[2026-12-01T17:42:21.557Z]  Image microservices/product-service:v1.0.4-47acbb2 Built 
+[2026-12-01T17:42:21.808Z]  Image microservices/nginx-gateway:v1.0.4-47acbb2 Building 
+[2026-12-01T17:42:21.808Z]  Image microservices/nginx-gateway:v1.0.4-47acbb2 Building 
+[2026-12-01T17:42:21.808Z] Sending build context to Docker daemon  1.003kB[2026-12-01T17:42:21.808Z] 
+[2026-12-01T17:42:21.808Z] Step 1/4 : FROM nginx:1.27-alpine
+[2026-12-01T17:42:21.808Z]  ---> 65645c7bb6a0
+[2026-12-01T17:42:21.808Z] Step 2/4 : COPY nginx.conf /etc/nginx/nginx.conf
+[2026-12-01T17:42:21.808Z]  ---> Using cache
+[2026-12-01T17:42:21.808Z]  ---> 5ead215ab9ab
+[2026-12-01T17:42:21.808Z] Step 3/4 : RUN nginx -t
+[2026-12-01T17:42:21.808Z]  ---> Using cache
+[2026-12-01T17:42:21.808Z]  ---> d7c71ae3ba16
+[2026-12-01T17:42:21.809Z] Step 4/4 : LABEL com.docker.compose.image.builder=classic
+[2026-12-01T17:42:21.809Z]  ---> Using cache
+[2026-12-01T17:42:21.809Z]  ---> 513dc037c4a5
+[2026-12-01T17:42:21.809Z] Successfully built 513dc037c4a5
+[2026-12-01T17:42:21.809Z] Successfully tagged microservices/nginx-gateway:v1.0.4-47acbb2
+[2026-12-01T17:42:21.809Z]  Image microservices/nginx-gateway:v1.0.4-47acbb2 Built 
+[2026-12-01T17:42:21.809Z]  Image microservices/nginx-gateway:v1.0.4-47acbb2 Built 
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Tag)
+[Pipeline] sh
+[2026-12-01T17:42:22.195Z] + set -euo pipefail
+[2026-12-01T17:42:22.196Z] + docker tag microservices/user-service:v1.0.4-47acbb2 microservices/user-service:latest
+[2026-12-01T17:42:22.196Z] + docker tag microservices/product-service:v1.0.4-47acbb2 microservices/product-service:latest
+[2026-12-01T17:42:22.196Z] + docker tag microservices/order-service:v1.0.4-47acbb2 microservices/order-service:latest
+[2026-12-01T17:42:22.196Z] + docker tag microservices/nginx-gateway:v1.0.4-47acbb2 microservices/nginx-gateway:latest
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Test)
+[Pipeline] sh
+[2026-12-01T17:42:22.580Z] + set -euo pipefail
+[2026-12-01T17:42:22.580Z] + NGINX_PORT=8088 IMAGE_TAG=v1.0.4-47acbb2 docker compose -f docker-compose.yml up -d
+[2026-12-01T17:42:22.580Z]  Container corder_dbase Recreate 
+[2026-12-01T17:42:22.580Z]  Container cproduct_dbase Recreate 
+[2026-12-01T17:42:22.580Z]  Container cuser_dbase Recreate 
+[2026-12-01T17:42:24.443Z]  Container corder_dbase Recreated 
+[2026-12-01T17:42:24.443Z]  Container cproduct_dbase Recreated 
+[2026-12-01T17:42:24.443Z]  Container cproduct-service Recreate 
+[2026-12-01T17:42:24.693Z]  Container cuser_dbase Recreated 
+[2026-12-01T17:42:24.693Z]  Container cuser-service Recreate 
+[2026-12-01T17:42:28.816Z]  Container cproduct-service Recreated 
+[2026-12-01T17:42:28.817Z]  Container cuser-service Recreated 
+[2026-12-01T17:42:28.817Z]  Container corder-service Recreate 
+[2026-12-01T17:42:28.817Z]  Container corder-service Recreated 
+[2026-12-01T17:42:28.817Z]  Container cnginx-gateway Recreate 
+[2026-12-01T17:42:28.817Z]  Container cnginx-gateway Recreated 
+[2026-12-01T17:42:28.817Z]  Container corder_dbase Starting 
+[2026-12-01T17:42:28.817Z]  Container cproduct_dbase Starting 
+[2026-12-01T17:42:28.817Z]  Container cuser_dbase Starting 
+[2026-12-01T17:42:28.817Z]  Container corder_dbase Started 
+[2026-12-01T17:42:28.817Z]  Container corder_dbase Waiting 
+[2026-12-01T17:42:29.067Z]  Container cproduct_dbase Started 
+[2026-12-01T17:42:29.067Z]  Container cproduct_dbase Waiting 
+[2026-12-01T17:42:29.067Z]  Container cuser_dbase Started 
+[2026-12-01T17:42:29.067Z]  Container cuser_dbase Waiting 
+[2026-12-01T17:42:38.895Z]  Container corder_dbase Healthy 
+[2026-12-01T17:42:38.895Z]  Container cproduct_dbase Healthy 
+[2026-12-01T17:42:38.895Z]  Container cproduct-service Starting 
+[2026-12-01T17:42:38.895Z]  Container cproduct-service Started 
+[2026-12-01T17:42:38.895Z]  Container cproduct-service Waiting 
+[2026-12-01T17:42:38.895Z]  Container cuser_dbase Healthy 
+[2026-12-01T17:42:38.895Z]  Container cuser-service Starting 
+[2026-12-01T17:42:38.895Z]  Container cuser-service Started 
+[2026-12-01T17:42:38.895Z]  Container cuser-service Waiting 
+[2026-12-01T17:42:44.113Z]  Container cproduct-service Healthy 
+[2026-12-01T17:42:44.113Z]  Container cuser-service Healthy 
+[2026-12-01T17:42:44.113Z]  Container corder-service Starting 
+[2026-12-01T17:42:44.113Z]  Container corder-service Started 
+[2026-12-01T17:42:44.113Z]  Container corder-service Waiting 
+[2026-12-01T17:42:49.316Z]  Container corder-service Healthy 
+[2026-12-01T17:42:49.316Z]  Container cnginx-gateway Starting 
+[2026-12-01T17:42:49.567Z]  Container cnginx-gateway Started 
+[2026-12-01T17:42:49.567Z] + echo Waiting for Nginx gateway health on micro_network...
+[2026-12-01T17:42:49.567Z] Waiting for Nginx gateway health on micro_network...
+[2026-12-01T17:42:49.567Z] + docker run --rm --network micro_network curlimages/curl:8.10.1 sh -c for i in $(seq 1 30); do curl -fsS http://nginx/health && exit 0; sleep 2; done; exit 1
+[2026-12-01T17:42:49.567Z] Unable to find image 'curlimages/curl:8.10.1' locally
+[2026-12-01T17:42:52.062Z] 8.10.1: Pulling from curlimages/curl
+[2026-12-01T17:42:53.407Z] 4ca545ee6d5d: Pulling fs layer
+[2026-12-01T17:42:53.407Z] b68d62cb323c: Pulling fs layer
+[2026-12-01T17:42:54.323Z] 4ca545ee6d5d: Download complete
+[2026-12-01T17:42:54.875Z] b68d62cb323c: Download complete
+[2026-12-01T17:42:54.875Z] 4ca545ee6d5d: Pull complete
+[2026-12-01T17:42:54.875Z] b68d62cb323c: Pull complete
+[2026-12-01T17:42:54.875Z] Digest: sha256:d9b4541e214bcd85196d6e92e2753ac6d0ea699f0af5741f8c6cccbfcf00ef4b
+[2026-12-01T17:42:54.875Z] Status: Downloaded newer image for curlimages/curl:8.10.1
+[2026-12-01T17:42:55.126Z] {"status":"ok","proxy":"nginx"}
+[2026-12-01T17:42:55.377Z] + docker run --rm --network micro_network -i -e BASE_URL=http://nginx python:3.7-slim python -
+[2026-12-01T17:42:56.839Z] ...
+[2026-12-01T17:42:56.839Z] ----------------------------------------------------------------------
+[2026-12-01T17:42:56.839Z] Ran 3 tests in 0.884s
+[2026-12-01T17:42:56.839Z] 
+[2026-12-01T17:42:56.839Z] OK
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Push to ECR)
+Stage "Push to ECR" skipped due to when conditional
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deploy to EC2)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] sh
+[2026-12-01T17:42:57.329Z] + set -euo pipefail
+[2026-12-01T17:42:57.329Z] + echo Local deployment active via docker-compose.yml (release v1.0.4-47acbb2)
+[2026-12-01T17:42:57.329Z] Local deployment active via docker-compose.yml (release v1.0.4-47acbb2)
+[2026-12-01T17:42:57.329Z] + docker compose -f docker-compose.yml ps
+[2026-12-01T17:42:57.329Z] NAME               IMAGE                                          COMMAND                  SERVICE       CREATED          STATUS                    PORTS
+[2026-12-01T17:42:57.329Z] cnginx-gateway     microservices/nginx-gateway:v1.0.4-47acbb2     "/docker-entrypoint.…"   nginx         29 seconds ago   Up 7 seconds (healthy)    0.0.0.0:8088->80/tcp, [::]:8088->80/tcp
+[2026-12-01T17:42:57.329Z] corder-service     microservices/order-service:v1.0.4-47acbb2     "python entrypoint.py"   order-api     29 seconds ago   Up 13 seconds (healthy)   5003/tcp
+[2026-12-01T17:42:57.329Z] corder_dbase       mysql:8.0                                      "docker-entrypoint.s…"   order-db      35 seconds ago   Up 28 seconds (healthy)   3306/tcp, 33060/tcp
+[2026-12-01T17:42:57.329Z] cproduct-service   microservices/product-service:v1.0.4-47acbb2   "python entrypoint.py"   product-api   33 seconds ago   Up 19 seconds (healthy)   5002/tcp
+[2026-12-01T17:42:57.329Z] cproduct_dbase     mysql:8.0                                      "docker-entrypoint.s…"   product-db    35 seconds ago   Up 28 seconds (healthy)   3306/tcp, 33060/tcp
+[2026-12-01T17:42:57.329Z] cuser-service      microservices/user-service:v1.0.4-47acbb2      "python entrypoint.py"   user-api      33 seconds ago   Up 19 seconds (healthy)   5001/tcp
+[2026-12-01T17:42:57.329Z] cuser_dbase        mysql:8.0                                      "docker-entrypoint.s…"   user-db       35 seconds ago   Up 28 seconds (healthy)   3306/tcp, 33060/tcp
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Verify)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] sh
+[2026-12-01T17:42:57.712Z] + set -euo pipefail
+[2026-12-01T17:42:57.712Z] + docker run --rm --network micro_network curlimages/curl:8.10.1 sh -c for ep in /health /api/users /api/products /api/orders; do echo "Verifying http://nginx${ep}"; curl -fsS "http://nginx${ep}" >/dev/null; done
+[2026-12-01T17:42:57.712Z] Verifying http://nginx/health
+[2026-12-01T17:42:57.712Z] Verifying http://nginx/api/users
+[2026-12-01T17:42:57.712Z] Verifying http://nginx/api/products
+[2026-12-01T17:42:57.712Z] Verifying http://nginx/api/orders
+[2026-12-01T17:42:57.963Z] + echo All local microservice endpoints verified healthy for v1.0.4-47acbb2.
+[2026-12-01T17:42:57.963Z] All local microservice endpoints verified healthy for v1.0.4-47acbb2.
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] echo
+[2026-12-01T17:42:58.076Z] Deployment succeeded for release v1.0.4-47acbb2.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS
+
