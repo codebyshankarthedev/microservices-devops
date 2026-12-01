@@ -1,0 +1,16 @@
+# Copy this file to terraform.tfvars and set your restricted public IP (/32).
+# Never commit terraform.tfvars to Git if it contains sensitive or personal details.
+
+aws_region          = "ap-southeast-1"
+project_name        = "microservices-devops"
+environment         = "dev"
+instance_type       = "t3.small"
+allowed_ssh_cidr    = "203.0.113.10/32"
+allowed_admin_cidr  = "203.0.113.10/32"
+ssh_public_key_path = "~/.ssh/id_rsa.pub"
+ebs_volume_size     = 20
+
+# Optional Section 10 budget alert
+create_budget_alert      = false
+monthly_budget_limit_usd = "15"
+alert_email              = "you@example.com"

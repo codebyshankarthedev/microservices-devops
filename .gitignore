@@ -1,6 +1,38 @@
-.idea/
-.git/
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
 migrations/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.ppk
+id_rsa*
+
+# Terraform state and local caches
+terraform/.terraform/
+terraform/.terraform.lock.hcl
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/*.tfvars
+!terraform/terraform.tfvars.example
+terraform/tfplan
+
+# Jenkins & local monitoring runtime data
+jenkins/jenkins_home/
+monitoring/prometheus_data/
+monitoring/grafana_data/
+
+# IDE & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
