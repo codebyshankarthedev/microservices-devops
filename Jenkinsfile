@@ -7,6 +7,11 @@ pipeline {
         timeout(time: 20, unit: 'MINUTES')
     }
 
+    triggers {
+        // Equivalent trigger to GitHub webhook when Jenkins runs on a local workstation
+        pollSCM('H/5 * * * *')
+    }
+
     parameters {
         string(
             name: 'IMAGE_TAG',
