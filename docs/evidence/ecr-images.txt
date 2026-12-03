@@ -1,0 +1,173 @@
+﻿=== ECR REPOSITORIES ===
+{
+    "repositories": [
+        {
+            "repositoryArn": "arn:aws:ecr:ap-southeast-1:757968054473:repository/microservices-devops-order-service",
+            "registryId": "757968054473",
+            "repositoryName": "microservices-devops-order-service",
+            "repositoryUri": "757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/microservices-devops-order-service",
+            "createdAt": "2026-12-03T19:07:42.086000+05:30",
+            "imageTagMutability": "MUTABLE",
+            "imageScanningConfiguration": {
+                "scanOnPush": true
+            },
+            "encryptionConfiguration": {
+                "encryptionType": "AES256"
+            }
+        },
+        {
+            "repositoryArn": "arn:aws:ecr:ap-southeast-1:757968054473:repository/microservices-devops-user-service",
+            "registryId": "757968054473",
+            "repositoryName": "microservices-devops-user-service",
+            "repositoryUri": "757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/microservices-devops-user-service",
+            "createdAt": "2026-12-03T19:07:42.092000+05:30",
+            "imageTagMutability": "MUTABLE",
+            "imageScanningConfiguration": {
+                "scanOnPush": true
+            },
+            "encryptionConfiguration": {
+                "encryptionType": "AES256"
+            }
+        },
+        {
+            "repositoryArn": "arn:aws:ecr:ap-southeast-1:757968054473:repository/microservices-devops-product-service",
+            "registryId": "757968054473",
+            "repositoryName": "microservices-devops-product-service",
+            "repositoryUri": "757968054473.dkr.ecr.ap-southeast-1.amazonaws.com/microservices-devops-product-service",
+            "createdAt": "2026-12-03T19:07:42.006000+05:30",
+            "imageTagMutability": "MUTABLE",
+            "imageScanningConfiguration": {
+                "scanOnPush": true
+            },
+            "encryptionConfiguration": {
+                "encryptionType": "AES256"
+            }
+        }
+    ]
+}
+
+=== IMAGES IN microservices-devops-user-service ===
+{
+    "imageDetails": [
+        {
+            "registryId": "757968054473",
+            "repositoryName": "microservices-devops-user-service",
+            "imageDigest": "sha256:ba13eb461ccbd256dc079c47927613930bd44540e7d151c383ffc4366660d37b",
+            "imageSizeInBytes": 60490607,
+            "imagePushedAt": "2026-12-03T19:22:31.767000+05:30",
+            "imageManifestMediaType": "application/vnd.oci.image.manifest.v1+json",
+            "artifactMediaType": "application/vnd.oci.image.config.v1+json",
+            "lastRecordedPullTime": "2026-12-03T19:22:49.130000+05:30",
+            "imageStatus": "ACTIVE"
+        },
+        {
+            "registryId": "757968054473",
+            "repositoryName": "microservices-devops-user-service",
+            "imageDigest": "sha256:5021cafaf9becae460f65f0ce8830d1e4da1626a946e112773557a55289abe22",
+            "imageSizeInBytes": 1593,
+            "imagePushedAt": "2026-12-03T19:22:32.110000+05:30",
+            "imageManifestMediaType": "application/vnd.oci.image.manifest.v1+json",
+            "artifactMediaType": "application/vnd.docker.attestation.manifest.v1+json",
+            "lastRecordedPullTime": "2026-12-03T19:22:52.092000+05:30",
+            "subjectManifestDigest": "sha256:ba13eb461ccbd256dc079c47927613930bd44540e7d151c383ffc4366660d37b",
+            "imageStatus": "ACTIVE"
+        },
+        {
+            "registryId": "757968054473",
+            "repositoryName": "microservices-devops-user-service",
+            "imageDigest": "sha256:c37bdb3407a4e5cc13ba5f5717cab1cb69944ccd5d8adbade2bcc0dda8a46ef0",
+            "imageTags": [
+                "latest",
+                "v1.0.4-47acbb2"
+            ],
+            "imageSizeInBytes": 60490607,
+            "imagePushedAt": "2026-12-03T19:22:32.810000+05:30",
+            "imageManifestMediaType": "application/vnd.oci.image.index.v1+json",
+            "imageStatus": "ACTIVE"
+        }
+    ]
+}
+
+=== IMAGES IN microservices-devops-product-service ===
+{
+    "imageDetails": [
+        {
+            "registryId": "757968054473",
+            "repositoryName": "microservices-devops-product-service",
+            "imageDigest": "sha256:efb4373e9f1e7f55ba482b05bc0e505bb296bb6ddade8b66afa6377aa9240f7f",
+            "imageSizeInBytes": 60335995,
+            "imagePushedAt": "2026-12-03T19:14:09.361000+05:30",
+            "imageManifestMediaType": "application/vnd.oci.image.manifest.v1+json",
+            "artifactMediaType": "application/vnd.oci.image.config.v1+json",
+            "lastRecordedPullTime": "2026-12-03T19:22:54.943000+05:30",
+            "imageStatus": "ACTIVE"
+        },
+        {
+            "registryId": "757968054473",
+            "repositoryName": "microservices-devops-product-service",
+            "imageDigest": "sha256:02e311e8ff8530ff8b791ebb633b3cd6b6956a63f8a914bbf0c61ddc44472a05",
+            "imageSizeInBytes": 1606,
+            "imagePushedAt": "2026-12-03T19:14:09.370000+05:30",
+            "imageManifestMediaType": "application/vnd.oci.image.manifest.v1+json",
+            "artifactMediaType": "application/vnd.docker.attestation.manifest.v1+json",
+            "lastRecordedPullTime": "2026-12-03T19:22:54.919000+05:30",
+            "subjectManifestDigest": "sha256:efb4373e9f1e7f55ba482b05bc0e505bb296bb6ddade8b66afa6377aa9240f7f",
+            "imageStatus": "ACTIVE"
+        },
+        {
+            "registryId": "757968054473",
+            "repositoryName": "microservices-devops-product-service",
+            "imageDigest": "sha256:6f48e61adfbb1460266c5083a9d0f206c31645980a8f407f67d069140d539b96",
+            "imageTags": [
+                "v1.0.4-47acbb2",
+                "latest"
+            ],
+            "imageSizeInBytes": 60335995,
+            "imagePushedAt": "2026-12-03T19:14:09.789000+05:30",
+            "imageManifestMediaType": "application/vnd.oci.image.index.v1+json",
+            "lastRecordedPullTime": "2026-12-03T19:22:55.091000+05:30",
+            "imageStatus": "ACTIVE"
+        }
+    ]
+}
+
+=== IMAGES IN microservices-devops-order-service ===
+{
+    "imageDetails": [
+        {
+            "registryId": "757968054473",
+            "repositoryName": "microservices-devops-order-service",
+            "imageDigest": "sha256:5251bbda8f6f112f049888ec9e1a3d0302e542994a60bfde6ffd6f694461b69d",
+            "imageSizeInBytes": 60337169,
+            "imagePushedAt": "2026-12-03T19:28:10.306000+05:30",
+            "imageManifestMediaType": "application/vnd.oci.image.manifest.v1+json",
+            "artifactMediaType": "application/vnd.oci.image.config.v1+json",
+            "imageStatus": "ACTIVE"
+        },
+        {
+            "registryId": "757968054473",
+            "repositoryName": "microservices-devops-order-service",
+            "imageDigest": "sha256:c9e3c31c2a61d45fe94ae3eb23ea5cc6beaae052fdc8869466487d5cd873a3b0",
+            "imageSizeInBytes": 1598,
+            "imagePushedAt": "2026-12-03T19:28:10.296000+05:30",
+            "imageManifestMediaType": "application/vnd.oci.image.manifest.v1+json",
+            "artifactMediaType": "application/vnd.docker.attestation.manifest.v1+json",
+            "subjectManifestDigest": "sha256:5251bbda8f6f112f049888ec9e1a3d0302e542994a60bfde6ffd6f694461b69d",
+            "imageStatus": "ACTIVE"
+        },
+        {
+            "registryId": "757968054473",
+            "repositoryName": "microservices-devops-order-service",
+            "imageDigest": "sha256:74f20ca83ff5c2842beda1af65501b11e95d3e6f2a484473920d6766dd222305",
+            "imageTags": [
+                "latest",
+                "v1.0.4-47acbb2"
+            ],
+            "imageSizeInBytes": 60337169,
+            "imagePushedAt": "2026-12-03T19:28:10.738000+05:30",
+            "imageManifestMediaType": "application/vnd.oci.image.index.v1+json",
+            "imageStatus": "ACTIVE"
+        }
+    ]
+}
+
